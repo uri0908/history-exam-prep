@@ -328,3 +328,4 @@ body.pizza-mode .front { background: linear-gradient(145deg, #f59e0b, #dc2626); 
   .bg-blobs span, .big-emoji { animation: none; }
 }
 .sum-card li::marker { content: "⭐ "; }
+.pick:last-child:nth-child(odd) { grid-column: span 2; }

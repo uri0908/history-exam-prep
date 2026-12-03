@@ -303,10 +303,10 @@
 
   function matchBestsText() {
     const b5 = store.get("matchBest5", null);
-    const b10 = store.get("matchBest10", null);
+    const b9 = store.get("matchBest9", null);
     const t = [];
     if (b5) t.push(`🏅 שיא 5 זוגות: ${b5.toFixed(1)} שניות`);
-    if (b10) t.push(`🏅 שיא 10 זוגות: ${b10.toFixed(1)} שניות`);
+    if (b9) t.push(`🏅 שיא 9 זוגות: ${b9.toFixed(1)} שניות`);
     $("#matchBests").textContent = t.join(" · ");
   }
   function matchIntro() {
@@ -494,7 +494,7 @@
   let examStarted = false;
 
   function examStart() {
-    exam.drawn = shuffle(CONCEPTS.map((c) => c.id)).slice(0, 8);
+    exam.drawn = CONCEPTS.map((c) => c.id);
     exam.picked = [];
     $("#examPick").classList.remove("hidden");
     $("#examWrite").classList.add("hidden");
@@ -573,7 +573,6 @@
     if (best === null || pct > best) store.set("examBest", pct);
   }
   $("#startWriting").addEventListener("click", examWrite);
-  $("#reroll").addEventListener("click", examStart);
   $("#submitExam").addEventListener("click", examSubmit);
   $("#examAgain").addEventListener("click", examStart);
   // לא מאפסים מבחן באמצע כתיבה אם יוצאים וחוזרים
